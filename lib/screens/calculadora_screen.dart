@@ -24,6 +24,7 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
       ),
       body: Column(
         children:[
+          //pantalla de salida
           Expanded(
             child: Container(
               alignment: Alignment.bottomRight, 
@@ -37,11 +38,44 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
                   ),
                 ),
              ),
-          ],
-       ),
+          //teclado
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              children: _modelo.teclado.map((fila) {
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: fila.map((texto){
+                return Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(6.0),
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF2E2F38),
+                        foregroundColor: Colors.white,
+                      padding: const EdgeInsets.all(22),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                    ),
+                    onPressed: () {},//Todavía no tiene acción
+                    child: Text(
+                      texto,
+                      style: const TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                             ),
+                            ),
+                          ),
+                        ),
+                      );
+                    }).toList(),
+                  ); 
+               }).toList(),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
-  
-                 
- 
