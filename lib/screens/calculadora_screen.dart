@@ -58,7 +58,16 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
                         borderRadius: BorderRadius.circular(16),
                       ),
                     ),
-                    onPressed: () {},//Todavía no tiene acción
+                    onPressed: () {
+                    if('0123456789'.contains(texto)){
+                      setState(() {
+                        _modelo.output = _modelo.output=='0'
+                      ? texto
+                       : _modelo.output  + texto;
+                          
+                      });
+                     }
+                    },
                     child: Text(
                       texto,
                       style: const TextStyle(
@@ -76,6 +85,6 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
           ),
         ],
       ),
-    );
+    ); 
   }
 }
