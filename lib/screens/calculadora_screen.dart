@@ -51,7 +51,9 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
                     padding: const EdgeInsets.all(6.0),
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF2E2F38),
+                        backgroundColor: texto == 'C' 
+                         ? const Color(0xFF4E505F)
+                         : const Color(0xFF2E2F38),
                         foregroundColor: Colors.white,
                       padding: const EdgeInsets.all(22),
                       shape: RoundedRectangleBorder(
