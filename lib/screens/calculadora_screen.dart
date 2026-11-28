@@ -78,6 +78,12 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
                           _modelo.output += texto;
                         
                       }
+                    } else if(texto == 'C'){
+                      _modelo.output = '0';
+                      _modelo.num1 = 0;
+                      _modelo.operacion = '';
+                      _modelo.limpiarPantalla = false;
+                      _modelo.colorPantalla = Colors.black;
                     }
                   });
                 },
