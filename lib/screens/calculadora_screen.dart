@@ -34,7 +34,7 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
                   _modelo.output,
                   style:  TextStyle(
                     fontSize: 54, 
-                    fontWeight: FontWeight.bold
+                    fontWeight: FontWeight.bold,
                     color: _modelo.colorPantalla,
                     ),
                   ),
@@ -63,32 +63,41 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
                       ),
                     ),
                     onPressed: () {
-                    if('0123456789'.contains(texto)){
                       setState(() {
-                        _modelo.output = _modelo.output=='0'
-                      ? texto
-                       : _modelo.output  + texto;
-                          
-                      });
-                     }
-                    },
-                    child: Text(
-                      texto,
-                      style: const TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                             ),
-                            ),
-                          ),
-                        ),
-                      );
-                    }).toList(),
-                  ); 
-               }).toList(),
-            ),
-          ),
-        ],
-      ),
-    ); 
-  }
+                        
+              
+                    if('0123456789'.contains(texto)){
+                      if(_modelo.output == '0' || _modelo.limpiarPantalla){      
+                        _modelo.output =texto;
+                        _modelo.limpiarPantalla = false;
+                          _modelo.output = texto;
+                          _modelo.limpiarPantalla = false;
+                      
+                      } else {
+                        
+                          _modelo.output += texto;
+                        
+                      }
+                    }
+                  });
+                },
+                child: Text(
+                  texto,
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                   ),
+                 ),
+                ),
+               ),
+              );
+            }).toList(),
+           );
+          }).toList(),
+         ),
+        ),
+      ],
+    ),
+  );
+}
 }
