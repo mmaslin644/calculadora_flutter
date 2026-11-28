@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'dart:math'as math;
 
 import '../models/calculadora_model.dart';//Se importa desde la carpeta 'models
 
@@ -31,9 +32,10 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
               padding: const EdgeInsets.all(24),
               child: Text(
                   _modelo.output,
-                  style: const TextStyle(
+                  style:  TextStyle(
                     fontSize: 54, 
                     fontWeight: FontWeight.bold
+                    color: _modelo.colorPantalla,
                     ),
                   ),
                 ),
