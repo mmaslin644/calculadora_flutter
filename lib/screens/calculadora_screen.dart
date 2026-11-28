@@ -3,7 +3,7 @@ import 'dart:math'as math;
 
 import '../models/calculadora_model.dart';//Se importa desde la carpeta 'models
 
-//Pantalla principal de la calculadora (estructura inicial temporal)
+//Pantalla principal de la calculadora 
 
 
 class CalculadoraScreen extends StatefulWidget {
@@ -64,17 +64,12 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
                     ),
                     onPressed: () {
                       setState(() {
-                        
-              
+                     
                     if('0123456789'.contains(texto)){
                       if(_modelo.output == '0' || _modelo.limpiarPantalla){      
                         _modelo.output =texto;
-                        _modelo.limpiarPantalla = false;
-                          _modelo.output = texto;
-                          _modelo.limpiarPantalla = false;
-                      
-                      } else {
-                        
+                        _modelo.limpiarPantalla =false;                        
+                      } else {  
                           _modelo.output += texto;
                         
                       }
@@ -84,6 +79,32 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
                       _modelo.operacion = '';
                       _modelo.limpiarPantalla = false;
                       _modelo.colorPantalla = Colors.black;
+                    }else if(texto == '.'){
+                      if(_modelo.limpiarPantalla){
+                        _modelo.output = '0.';
+                        _modelo.limpiarPantalla = false;
+                      }else if (!_modelo.output.contains('.')){
+                        _modelo.output += '.';
+                      }
+                    }else if('+-*/'.contains(texto)){
+                      _modelo.num1 = double.tryParse(_modelo.output) ?? 0;
+                      _modelo.operacion = texto;
+                      _modelo.limpiarPantalla = true;
+
+                      if(texto == '+'){
+                        _modelo.colorPantalla = Colors.red;
+                      } else if(texto == '-'){
+                        _modelo.colorPantalla = Colors.blue;
+                      } else if(texto == '*'){
+                        _modelo.colorPantalla = Colors.green;
+                      } else if(texto == '/'){
+                        _modelo.colorPantalla = Colors.orange;
+                      } else if(texto == '^'){
+                        _modelo.colorPantalla = Colors.purple;
+                      } else if(texto == '√'){
+                        _modelo.colorPantalla = Colors.teal;
+                      }
+                       
                     }
                   });
                 },
