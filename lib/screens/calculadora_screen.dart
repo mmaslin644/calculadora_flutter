@@ -105,6 +105,24 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
                               _modelo.colorbotnes= Colors.pink;
                             }
 
+                          }else if(texto== 'sin' || texto=='cos'){
+                            double valorActual=double.tryParse(_modelo.output) ?? 0;
+                            double res=0;
+                            double radianes=valorActual *(math.pi/180);
+
+                            if(texto=='sin'){
+                              res= math.sin(radianes);
+                            }else if(texto=='cos'){
+                              res=math.cos(radianes);
+                            }
+
+                            _modelo.output= res.toString();
+                            _modelo.operacion='';
+                            _modelo.limpiarPantalla=true;
+                            _modelo.esResultado=true;
+                            _modelo.colorPantalla= Colors.pink;
+                            _modelo.colorbotnes= Colors.teal;
+
                           }
 
                         });
