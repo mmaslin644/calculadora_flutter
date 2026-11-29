@@ -59,8 +59,12 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
                     padding: const EdgeInsets.all(6.0),
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: _modelo.colorbotnes,
-                        foregroundColor: Colors.white,
+                        backgroundColor: _modelo.esResultado
+                          ? const Color(0xFFFFD166)//color dorado al dar resultado
+                          : _modelo.colorbotnes),
+                        foregroundColor: _modelo.esResultado
+                          ? const Color(0xFF1E1F26)
+                          : Colors.white,
                         padding: const EdgeInsets.all(22),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
@@ -95,19 +99,38 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
                              } else if (!_modelo.output.contains('.')) {
                                _modelo.output += '.';
                              }  
-                          } else if (texto == '^' || texto == '√') {
+                          } else if ('+-*/'.contains(texto)) {
                             _modelo.esResultado= false;
                             _modelo.num1= double.tryParse(_modelo.output) ?? 0;
                             _modelo.operacion = texto;
                             _modelo.limpiarPantalla = true;
 
-                            if(texto=='^'){
-                              _modelo.colorPantalla= Colors.purple;
-                              _modelo.colorbotnes=Colors.green;
-                            }else if(texto == '√') {
-                              _modelo.colorPantalla=Colors.teal;
-                              _modelo.colorbotnes= Colors.pink;
+                            if(texto=='+'){
+                              _modelo.colorPantalla= Colors.red;
+                              _modelo.colorbotnes=Colors.cyan;
+                            }else if(texto == '-') {
+                              _modelo.colorPantalla=Colors.blue;
+                              _modelo.colorbotnes= Colors.cyan;
+                            }else if(texto=='*'){
+                              _modelo.colorPantalla=Colors.green;
+                              _modelo.colorbotnes= Colors.purple;
+                            }else if(texto=='/'){
+                              _modelo.colorPantalla= Colors.orange;
+                              _modelo.colorbotnes=Colors.blue;
                             }
+                          } else if (texto == '^' || texto == '√') {
+                                _modelo.esResultado = false;
+                                _modelo.num1 = double.tryParse(_modelo.output) ?? 0;
+                                _modelo.operacion = texto;
+                                _modelo.limpiarPantalla = true;
+                                if (texto == '^') {
+                                  _modelo.colorPantalla = Colors.purple;
+                                  _modelo.colorbotnes = Colors.green;
+                                } else if (texto == '√') {
+                                  _modelo.colorPantalla = Colors.teal;
+                                  _modelo.colorbotnes = Colors.pink;
+                                }
+
 
                           }else if(texto== 'sin' || texto=='cos'){
                             double valorActual=double.tryParse(_modelo.output) ?? 0;
@@ -139,11 +162,25 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
                               res=_modelo.num1 * num2;
 
                             }else if(_modelo.operacion=='/'){
-                              res=_modelo.num1/num2;
+                              if(num2==0){
+                                _modelo.output='Error, división por cero';
+                                _modelo.operacion='';
+                                _modelo.limpiarPantalla=true;
+                                _modelo.esResultado=true;
+                                return;
+                              }
+                              res=_modelo.num1 / num2;
 
                             }else if(_modelo.operacion =='^'){
                               res= math.pow(_modelo.num1, num2).toDouble();
                             }else if(_modelo.operacion=='√'){
+                              if(num2<0){
+                                _modelo.output='Error,raíz de número negativo';
+                                _modelo.operacion='';
+                                _modelo.limpiarPantalla=true;
+                                _modelo.esResultado=true;
+                                return;
+                              }
                               res=math.sqrt(num2);
                             }
                             _modelo.output=res.toString();
