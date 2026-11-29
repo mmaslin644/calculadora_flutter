@@ -64,7 +64,7 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
                       ),
                       onPressed: () {
                         setState(() {{
-                          //Nueva lógica para manejar los botones
+                          
                           if('0123456789'.contains(texto)){
                             _modelo.esResultado = false;
                             if(_modelo.output == '0' || _modelo.limpiarPantalla){
@@ -74,9 +74,17 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
                             }else{
                               _modelo.output +=texto;
                             }
+                          }else if(texto == 'C'){
+                            _modelo.output= '0';
+                            _modelo.num1=0;
+                            _modelo.operacion= '';
+                            _modelo.limpiarPantalla=false;
+                            _modelo.esResultado = false;
+                            _modelo.colorPantalla= Colors.black;
+                            _modelo.colorbotnes = const Color(0xFF2E2F38);
                           }
                         });
-                      }
+                      },
                           
                          child: Text(
                           texto,
