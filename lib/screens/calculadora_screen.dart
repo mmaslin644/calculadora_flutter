@@ -28,7 +28,9 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
           //pantalla de salida
           Expanded(
             child: Container(
-              color: Colors.transparent, //FONDO TRANSPARENTE
+              color: _modelo.esResultado
+              ? const Color(0xFFFFC30D)//FONDO DORADO
+            :Colors.transparent, //FONDO TRANSPARENTE
               alignment: Alignment.bottomRight, 
               padding: const EdgeInsets.all(24),
               child: Text(
@@ -36,7 +38,9 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
                   style:  TextStyle(
                     fontSize: 54, 
                     fontWeight: FontWeight.bold,
-                    color: _modelo.colorPantalla,
+                    color: _modelo.esResultado
+                      ? const Color(0xFF1E1F26)
+                      :_modelo.colorPantalla,
                     
                     ),
                   ),
