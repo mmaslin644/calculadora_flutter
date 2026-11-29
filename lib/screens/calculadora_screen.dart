@@ -63,6 +63,19 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
                         ),
                       ),
                       onPressed: () {
+                        setState(() {{
+                          //Nueva lógica para manejar los botones
+                          if('0123456789'.contains(texto)){
+                            _modelo.esResultado = false;
+                            if(_modelo.output == '0' || _modelo.limpiarPantalla){
+                              _modelo.output = texto;
+                              _modelo.limpiarPantalla= false;
+
+                            }else{
+                              _modelo.output +=texto;
+                            }
+                          }
+                        });
                       }
                           
                          child: Text(
