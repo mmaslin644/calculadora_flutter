@@ -123,6 +123,29 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
                             _modelo.colorPantalla= Colors.pink;
                             _modelo.colorbotnes= Colors.teal;
 
+                          }else if(texto== '='){
+                            double num2= double.tryParse(_modelo.output) ?? 0;
+                            double res=0;
+
+                            if(_modelo.operacion =='+'){
+                              res=_modelo.num1 + num2;
+                            }else if(_modelo.operacion=='-'){
+                              res=_modelo.num1 - num2;
+                            }else if(_modelo.operacion=='*'){
+                              res=_modelo.num1 * num2;
+
+                            }else if(_modelo.operacion=='/'){
+                              res=_modelo.num1/num2;
+
+                            }else if(_modelo.operacion =='^'){
+                              res= math.pow(_modelo.num1, num2).toDouble();
+                            }else if(_modelo.operacion=='√'){
+                              res=math.sqrt(num2);
+                            }
+                            _modelo.output=res.toString();
+                            _modelo.operacion='';
+                            _modelo.limpiarPantalla=true;
+                            _modelo.esResultado=true;
                           }
 
                         });
