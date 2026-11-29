@@ -82,6 +82,15 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
                             _modelo.esResultado = false;
                             _modelo.colorPantalla= Colors.black;
                             _modelo.colorbotnes = const Color(0xFF2E2F38);
+                          
+                          } else if (texto == '.') {
+                            _modelo.esResultado = false;  
+                            if (_modelo.limpiarPantalla) {
+                                 _modelo.output = '0.';
+                                 _modelo.limpiarPantalla = false;
+                             } else if (!_modelo.output.contains('.')) {
+                               _modelo.output += '.';
+                             }  
                           }
                         });
                       },
