@@ -6,8 +6,9 @@ class CalculadoraModel {
   double num1 = 0;
   String operacion = "";
   bool limpiarPantalla = false;
+  bool esResultado = false; // Variable para indicar si se ha mostrado un resultado
   Color colorPantalla = Colors.black; 
-
+  Color colorbotnes = const Color(0xFF2E2F38); // Color de los botones
   //Distribución de teclado numérico
   final List<List<String>> teclado = [
     ['C', '√', '^', 'sin', 'cos'],
