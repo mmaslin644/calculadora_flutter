@@ -63,7 +63,7 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
                         ),
                       ),
                       onPressed: () {
-                        setState(() {{
+                        setState(() {
                           
                           if('0123456789'.contains(texto)){
                             _modelo.esResultado = false;
@@ -91,7 +91,22 @@ class _CalculadoraScreenState extends State<CalculadoraScreen> {
                              } else if (!_modelo.output.contains('.')) {
                                _modelo.output += '.';
                              }  
+                          } else if (texto == '^' || texto == '√') {
+                            _modelo.esResultado= false;
+                            _modelo.num1= double.tryParse(_modelo.output) ?? 0;
+                            _modelo.operacion = texto;
+                            _modelo.limpiarPantalla = true;
+
+                            if(texto=='^'){
+                              _modelo.colorPantalla= Colors.purple;
+                              _modelo.colorbotnes=Colors.green;
+                            }else if(texto == '√') {
+                              _modelo.colorPantalla=Colors.teal;
+                              _modelo.colorbotnes= Colors.pink;
+                            }
+
                           }
+
                         });
                       },
                           
